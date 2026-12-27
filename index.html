@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PT. Arina Solusi Digital — Custom Web &amp; Software Engineering</title>
+        <link rel="icon" type="image/jpeg" href="assets/logo-asd.jpeg">
+        <link rel="apple-touch-icon" href="assets/logo-asd.jpeg">
+        <meta name="description" content="PT. Arina Solusi Digital (PT ASD) merancang dan membangun website custom, aplikasi bisnis ERP, sistem booking, dan migrasi sistem legacy ke web modern.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- Studio Preloader Curtain -->
+        <div class="preloader" id="preloader" aria-hidden="true">
+            <div class="preloader-inner">
+                <div class="preloader-top mono">
+                    <span>PT. ARINA SOLUSI DIGITAL</span>
+                    <span>EST. 2026 // ID</span>
+                </div>
+                <div class="preloader-center">
+                    <span class="preloader-count mono" id="preloaderCount">00</span>
+                    <span class="preloader-unit mono">%</span>
+                </div>
+                <div class="preloader-track">
+                    <div class="preloader-bar" id="preloaderBar"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Custom Cursor (Desktop Only) -->
+        <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+        <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+            <span class="cursor-label mono" id="cursorLabel"></span>
+        </div>
+        <!-- Full-Page Animated Kinetic Background -->
+        <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+        <!-- Subtle Organic Film Grain Overlay -->
+        <div class="grain-overlay" aria-hidden="true"></div>
+        <!-- Scroll Progress Hairline -->
+        <div class="scroll-progress" id="scrollProgress"></div>
+        <!-- ================= NAVBAR ================= -->
+        <header class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a href="#hero" class="brand" data-cursor="HOME">
+                    <div class="brand-logo-wrap">
+                        <img src="assets/logo-asd.jpeg" alt="Logo PT. Arina Solusi Digital" class="brand-logo-img">
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">ARINA SOLUSI DIGITAL</span>
+                        <span class="brand-sub mono">PT. ASD — WEB &amp; SYSTEM STUDIO</span>
+                    </div>
+                </a>
+                <nav class="nav-links" aria-label="Navigasi Utama">
+                    <a href="#layanan" data-i18n="nav.services" data-cursor="LIHAT">Layanan</a>
+                    <a href="#simulasi" data-i18n="nav.sim" data-cursor="COBA">Simulasi</a>
+                    <a href="#standar" data-i18n="nav.standards" data-cursor="INFO">Standar</a>
+                    <a href="#proses" data-i18n="nav.process" data-cursor="ALUR">Alur Kerja</a>
+                    <a href="#estimasi" data-i18n="nav.builder" data-cursor="AI">Rancang Proyek</a>
+                    <a href="#faq" data-i18n="nav.faq" data-cursor="FAQ">FAQ</a>
+                </nav>
+                <div class="nav-actions">
+                    <!-- Language Switcher (ID / EN) -->
+                    <div class="lang-switch mono" role="group" aria-label="Switch Language">
+                        <button type="button" class="lang-btn active" data-lang="id">ID</button>
+                        <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <!-- Theme Switcher (Dark / Light) -->
+                    <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Ganti Tema Terang / Gelap"
+                        data-cursor="TEMA"
+                    >
+                        <svg
+                            class="icon-sun"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg
+                            class="icon-moon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    <a href="#estimasi" class="btn btn-primary btn-sm magnetic nav-cta" data-cursor="KLIK">
+                        <span data-i18n="nav.cta">Mulai Diskusi</span>
+                        <span class="btn-arrow">↗</span>
+                    </a>
+                    <button
+                        class="hamburger"
+                        id="hamburgerBtn"
+                        aria-label="Buka Menu"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- ================= MOBILE DRAWER ================= -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <div class="mobile-drawer-inner">
+                <div class="drawer-head mono">INDEX // PT. ARINA SOLUSI DIGITAL</div>
+                <a href="#layanan" class="drawer-link">
+                    <span class="mono">01</span>
+                    <em data-i18n="nav.services">Layanan</em>
+                </a>
+                <a href="#simulasi" class="drawer-link">
+                    <span class="mono">02</span>
+                    <em data-i18n="nav.sim">Simulasi</em>
+                </a>
+                <a href="#standar" class="drawer-link">
+                    <span class="mono">03</span>
+                    <em data-i18n="nav.standards">Standar</em>
+                </a>
+                <a href="#proses" class="drawer-link">
+                    <span class="mono">04</span>
+                    <em data-i18n="nav.process">Alur Kerja</em>
+                </a>
+                <a href="#estimasi" class="drawer-link">
+                    <span class="mono">05</span>
+                    <em data-i18n="nav.builder">Rancang Proyek</em>
+                </a>
+                <a href="#faq" class="drawer-link">
+                    <span class="mono">06</span>
+                    <em data-i18n="nav.faq">FAQ</em>
+                </a>
+                <a href="#kontak" class="drawer-link">
+                    <span class="mono">07</span>
+                    <em data-i18n="nav.contact">Identitas &amp; Kontak</em>
+                </a>
+                <div class="drawer-controls">
+                    <div class="lang-switch mono">
+                        <button type="button" class="lang-btn active" data-lang="id">INDONESIA</button>
+                        <button type="button" class="lang-btn" data-lang="en">ENGLISH</button>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-outline btn-sm"
+                        id="mobileThemeToggle"
+                        data-i18n="nav.toggleTheme"
+                    >Ganti Tema</button>
+                </div>
+                <div class="drawer-footer">
+                    <a href="#estimasi" class="btn btn-primary btn-full" data-i18n="nav.drawerCta">Konsultasi Proyek Sekarang ↗</a>
+                    <p class="drawer-meta mono" data-bind="addressShort">CILEUNGSI, BOGOR — MELAYANI SELURUH INDONESIA</p>
+                </div>
+            </div>
+        </div>
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="meta-strip reveal">
+                        <span class="status-dot"></span>
+                        <span class="mono" data-i18n="hero.badge">TERSEDIA UNTUK PROYEK BARU • CUSTOM ENGINEERING</span>
+                    </div>
+                    <h1 class="hero-title" id="heroTitle" data-i18n-html="hero.title">
+                        <span class="mask-line">
+                            <span class="mask-text">Kami merancang</span>
+                        </span>
+                        <span class="mask-line">
+                            <span class="mask-text">website &amp;
+                                <em class="serif-accent">sistem web</em>
+                            </span>
+                        </span>
+                        <span class="mask-line">
+                            <span class="mask-text">sesuai skala bisnis Anda.</span>
+                        </span>
+                    </h1>
+                    <p class="hero-desc reveal delay-2" data-i18n="hero.desc">
+                        Dari Company Profile yang berwibawa, sistem reservasi otomatis, aplikasi operasional multi-cabang (ERP), hingga migrasi aplikasi desktop lama ke web cloud. Dibangun dari nol—tanpa template massal, responsif di mobile, dan siap bertumbuh.
+                    </p>
+                    <div class="hero-cta-group reveal delay-3">
+                        <a href="#estimasi" class="btn btn-primary btn-lg magnetic" data-cursor="AI">
+                            <span data-i18n="hero.cta1">Rancang Proyek dengan AI</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                        <a href="#simulasi" class="btn btn-outline btn-lg magnetic" data-cursor="DEMO">
+                            <span data-i18n="hero.cta2">Coba Simulasi Antarmuka</span>
+                        </a>
+                    </div>
+                    <div class="hero-pillars reveal delay-4">
+                        <div class="pillar-item">
+                            <span class="mono pillar-idx">01</span>
+                            <div>
+                                <strong data-i18n="hero.p1Title">100% Custom Architecture</strong>
+                                <span data-i18n="hero.p1Desc">Kode bersih &amp; terstruktur sesuai alur kerja internal Anda.</span>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="mono pillar-idx">02</span>
+                            <div>
+                                <strong data-i18n="hero.p2Title">Mobile-First Precision</strong>
+                                <span data-i18n="hero.p2Desc">Nyaman dipakai dari HP owner, tablet kasir, hingga layar kantor.</span>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="mono pillar-idx">03</span>
+                            <div>
+                                <strong data-i18n="hero.p3Title">Full Source Ownership</strong>
+                                <span data-i18n="hero.p3Desc">Serah terima penuh kode, dokumentasi, dan akses server.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero Right: Animated Architectural System Schematic -->
+                <div class="hero-visual reveal delay-2" data-parallax="-18">
+                    <div class="schematic-card tilt-card" data-cursor="SISTEM">
+                        <div class="schematic-top">
+                            <div class="schematic-file mono">ASD // ARCHITECTURE_SPEC.V2</div>
+                            <div class="schematic-state mono">MODULAR BUILD</div>
+                        </div>
+                        <div class="schematic-canvas">
+                            <div class="scan-beam" aria-hidden="true"></div>
+                            <div class="sch-row">
+                                <div class="sch-tag mono">LAYER 01</div>
+                                <div class="sch-box">
+                                    <div class="sch-head">
+                                        <strong>Client Interface &amp; Mobile Web</strong>
+                                        <span class="sch-pill mono">60FPS UI</span>
+                                    </div>
+                                    <p class="mono">Next.js · React · TypeScript · Responsive Layout</p>
+                                </div>
+                            </div>
+                            <div class="sch-pipe">
+                                <span class="pipe-rail">
+                                    <i class="pipe-pulse"></i>
+                                </span>
+                                <span class="mono">ENCRYPTED REST API / JSON</span>
+                            </div>
+                            <div class="sch-row">
+                                <div class="sch-tag mono">LAYER 02</div>
+                                <div class="sch-box">
+                                    <div class="sch-head">
+                                        <strong>Business Logic &amp; Role Engine</strong>
+                                        <span class="sch-pill mono">SECURE API</span>
+                                    </div>
+                                    <p class="mono">Laravel · Golang · Node.js · Multi-Branch Auth</p>
+                                </div>
+                            </div>
+                            <div class="sch-pipe">
+                                <span class="pipe-rail">
+                                    <i class="pipe-pulse delayed"></i>
+                                </span>
+                                <span class="mono">TRANSACTIONAL QUERY &amp; BACKUP</span>
+                            </div>
+                            <div class="sch-row">
+                                <div class="sch-tag mono">LAYER 03</div>
+                                <div class="sch-box">
+                                    <div class="sch-head">
+                                        <strong>Relational Database &amp; Cloud</strong>
+                                        <span class="sch-pill mono">AUTO-SYNC</span>
+                                    </div>
+                                    <p class="mono">MySQL · PostgreSQL · Scheduled Snapshot</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="schematic-foot mono">
+                            <span data-i18n="hero.schFoot1">STATUS: SIAP DIKUSTOMISASI</span>
+                            <span>LATENCY: OPTIMAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="#layanan" class="scroll-cue mono" data-cursor="SCROLL">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-cue-line">
+                    <i></i>
+                </span>
+            </a>
+        </section>
+        <!-- ================= VELOCITY-REACTIVE KINETIC MARQUEE ================= -->
+        <section class="marquee-band" aria-label="Teknologi dan Solusi">
+            <div class="marquee-row" data-speed="1">
+                <div class="marquee-inner">
+                    <span>COMPANY PROFILE</span>
+                    <span class="sep">/</span>
+                    <span>CUSTOM ERP &amp; POS</span>
+                    <span class="sep">/</span>
+                    <span>LEGACY TO WEB MIGRATION</span>
+                    <span class="sep">/</span>
+                    <span>ONLINE BOOKING SYSTEM</span>
+                    <span class="sep">/</span>
+                    <span>MULTI-BRANCH DASHBOARD</span>
+                    <span class="sep">/</span>
+                    <span>B2B COMMERCE PORTAL</span>
+                    <span class="sep">/</span>
+                    <span>COMPANY PROFILE</span>
+                    <span class="sep">/</span>
+                    <span>CUSTOM ERP &amp; POS</span>
+                    <span class="sep">/</span>
+                    <span>LEGACY TO WEB MIGRATION</span>
+                    <span class="sep">/</span>
+                    <span>ONLINE BOOKING SYSTEM</span>
+                    <span class="sep">/</span>
+                    <span>MULTI-BRANCH DASHBOARD</span>
+                    <span class="sep">/</span>
+                    <span>B2B COMMERCE PORTAL</span>
+                    <span class="sep">/</span>
+                </div>
+            </div>
+            <div class="marquee-row reverse" data-speed="-1">
+                <div class="marquee-inner mono">
+                    <span>NEXT.JS</span>
+                    <span class="sep">·</span>
+                    <span>LARAVEL</span>
+                    <span class="sep">·</span>
+                    <span>GOLANG</span>
+                    <span class="sep">·</span>
+                    <span>REACT &amp; TYPESCRIPT</span>
+                    <span class="sep">·</span>
+                    <span>NODE.JS</span>
+                    <span class="sep">·</span>
+                    <span>MYSQL &amp; POSTGRESQL</span>
+                    <span class="sep">·</span>
+                    <span>REST API</span>
+                    <span class="sep">·</span>
+                    <span>CLOUD DEPLOYMENT</span>
+                    <span class="sep">·</span>
+                    <span>NEXT.JS</span>
+                    <span class="sep">·</span>
+                    <span>LARAVEL</span>
+                    <span class="sep">·</span>
+                    <span>GOLANG</span>
+                    <span class="sep">·</span>
+                    <span>REACT &amp; TYPESCRIPT</span>
+                    <span class="sep">·</span>
+                    <span>NODE.JS</span>
+                    <span class="sep">·</span>
+                    <span>MYSQL &amp; POSTGRESQL</span>
+                    <span class="sep">·</span>
+                    <span>REST API</span>
+                    <span class="sep">·</span>
+                    <span>CLOUD DEPLOYMENT</span>
+                    <span class="sep">·</span>
+                </div>
+            </div>
+        </section>
+        <!-- ================= SERVICES (CLICKABLE -> OPENS FULL DETAIL MODAL) ================= -->
+        <section class="section" id="layanan">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="srv.eyebrow">[ 01 — KAPABILITAS ]</span>
+                        <h2 class="section-title" data-i18n-html="srv.title">
+                            Setiap bisnis punya alur kerja sendiri.
+                            <em class="serif-accent">Sistemnya</em>
+                            harus mengikuti Anda.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n="srv.sub">
+                        Klik salah satu kartu layanan di bawah untuk melihat rincian modul, masalah yang diselesaikan, contoh penerapan nyata, hingga estimasi durasi pengembangannya.
+                    </p>
+                </div>
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Rendered dynamically in ID/EN by script.js --></div>
+            </div>
+        </section>
+        <!-- ================= INTERACTIVE SANDBOX ================= -->
+        <section class="section section-surface" id="simulasi">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="sim.eyebrow">[ 02 — SIMULASI ANTARMUKA ]</span>
+                        <h2 class="section-title" data-i18n-html="sim.title">
+                            Rasakan langsung kualitas
+                            <em class="serif-accent">UI &amp; alur sistem</em>
+                            yang kami bangun.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n-html="sim.sub">
+                        Seluruh angka dan jadwal di bawah adalah
+                        <strong>data simulasi interaktif (dummy)</strong>
+                        lengkap dengan penjelasan fungsi bisnis di tiap bagiannya, sehingga Anda langsung mendapat gambaran cara kerjanya di perusahaan Anda.
+                    </p>
+                </div>
+                <div class="sandbox-frame reveal" data-parallax="-10">
+                    <div class="sandbox-bar">
+                        <div class="bar-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="bar-address mono">sandbox.arinasolusidigital.id/interactive-ui</div>
+                        <div class="bar-flag mono" data-i18n="sim.flag">DATA SIMULASI // CONTOH ANTARMUKA</div>
+                    </div>
+                    <div class="sandbox-tabs" role="tablist">
+                        <button
+                            class="sandbox-tab active"
+                            data-tab="erp"
+                            role="tab"
+                            aria-selected="true"
+                            data-cursor="TAB"
+                        >
+                            <span class="mono tab-idx">01</span>
+                            <span data-i18n="sim.tab1">Simulasi ERP Multi-Cabang</span>
+                        </button>
+                        <button
+                            class="sandbox-tab"
+                            data-tab="booking"
+                            role="tab"
+                            aria-selected="false"
+                            data-cursor="TAB"
+                        >
+                            <span class="mono tab-idx">02</span>
+                            <span data-i18n="sim.tab2">Simulasi Booking &amp; Jadwal</span>
+                        </button>
+                        <button
+                            class="sandbox-tab"
+                            data-tab="legacy"
+                            role="tab"
+                            aria-selected="false"
+                            data-cursor="TAB"
+                        >
+                            <span class="mono tab-idx">03</span>
+                            <span data-i18n="sim.tab3">Migrasi Desktop → Web</span>
+                        </button>
+                    </div>
+                    <!-- PANEL 1: ERP -->
+                    <div class="sandbox-panel active" id="panel-erp">
+                        <div class="sim-intro-banner">
+                            <span class="mono sim-intro-tag" data-i18n="sim.erpGuideTag">CARA MEMBACA SIMULASI INI</span>
+                            <p data-i18n-html="sim.erpGuide">
+                                Ini adalah gambaran
+                                <strong>Dashboard Owner &amp; Manajemen</strong>
+                                . Coba ubah pilihan cabang pada kotak dropdown di kanan atas: perhatikan bagaimana angka transaksi, okupansi ruang/kapasitas, dan grafik mingguan berubah seketika tanpa perlu menunggu laporan manual dari admin cabang.
+                            </p>
+                        </div>
+                        <div class="panel-top">
+                            <div>
+                                <span class="mono panel-kicker" data-i18n="sim.erpKicker">CONTOH DASHBOARD OPERASIONAL (DATA DUMMY)</span>
+                                <h3 data-i18n="sim.erpHeading">Ringkasan Operasional Lintas Cabang</h3>
+                            </div>
+                            <div>
+                                <label for="branchSelect" class="sr-only">Branch Filter</label>
+                                <select id="branchSelect" class="sim-select mono" data-cursor="PILIH"></select>
+                            </div>
+                        </div>
+                        <div class="kpi-grid">
+                            <div class="kpi-box">
+                                <span class="mono kpi-label" data-i18n="sim.kpi1Label">SIMULASI TRANSAKSI HARIAN</span>
+                                <strong class="kpi-val" id="simOrders">84 Transaksi</strong>
+                                <span class="kpi-sub" id="simOrdersNote"></span>
+                            </div>
+                            <div class="kpi-box">
+                                <span class="mono kpi-label" data-i18n="sim.kpi2Label">UTILISASI RUANG / KAPASITAS</span>
+                                <strong class="kpi-val" id="simCapacity">82% Terisi</strong>
+                                <span class="kpi-sub" id="simCapacityNote"></span>
+                            </div>
+                            <div class="kpi-box">
+                                <span class="mono kpi-label" data-i18n="sim.kpi3Label">REKONSILIASI LAPORAN</span>
+                                <strong class="kpi-val" id="simStatus">Terekonsiliasi</strong>
+                                <span class="kpi-sub" id="simStatusNote"></span>
+                            </div>
+                        </div>
+                        <div class="chart-panel">
+                            <div class="chart-meta">
+                                <span data-i18n="sim.chartTitle">Grafik Aktivitas Mingguan (Ganti dropdown cabang di atas untuk melihat transisi data)</span>
+                                <span class="mono chart-badge">INTERACTIVE DEMO</span>
+                            </div>
+                            <div class="bar-chart" id="simBarChart"></div>
+                        </div>
+                        <div class="sim-explain-grid" id="erpExplainGrid"></div>
+                    </div>
+                    <!-- PANEL 2: BOOKING -->
+                    <div class="sandbox-panel" id="panel-booking">
+                        <div class="sim-intro-banner">
+                            <span class="mono sim-intro-tag" data-i18n="sim.bookGuideTag">CARA MENCOBA SIMULASI BOOKING</span>
+                            <p data-i18n-html="sim.bookGuide">
+                                Bayangkan ini adalah halaman yang dibuka pelanggan Anda lewat HP (dari Instagram, Google Maps, atau WhatsApp).
+                                <strong>Silakan klik salah satu jam yang tersedia</strong>
+                                , pilih jenis layanan, lalu tekan tombol konfirmasi untuk melihat alur penguncian jadwal otomatis.
+                            </p>
+                        </div>
+                        <div class="panel-top">
+                            <div>
+                                <span class="mono panel-kicker" data-i18n="sim.bookKicker">CONTOH SISTEM RESERVASI ONLINE</span>
+                                <h3 data-i18n="sim.bookHeading">Simulasi Pemilihan Jam &amp; Penguncian Slot</h3>
+                            </div>
+                            <div class="legend-row mono">
+                                <span>
+                                    <i class="lg-avail"></i>
+                                    <em data-i18n="sim.legAvail">Tersedia</em>
+                                </span>
+                                <span>
+                                    <i class="lg-active"></i>
+                                    <em data-i18n="sim.legPick">Dipilih</em>
+                                </span>
+                                <span>
+                                    <i class="lg-full"></i>
+                                    <em data-i18n="sim.legFull">Penuh</em>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="booking-grid">
+                            <div>
+                                <p class="sim-label mono" data-i18n="sim.bookStep1">1. PILIH SLOT JAM SIMULASI</p>
+                                <div class="slots-grid" id="bookingSlots"></div>
+                                <p class="sim-label mono" style="margin-top: 22px;" data-i18n="sim.bookStep2">2. PILIH CONTOH LAYANAN</p>
+                                <div class="service-pills" id="bookingServices"></div>
+                            </div>
+                            <div class="ticket-box">
+                                <span class="mono panel-kicker" data-i18n="sim.ticketTitle">RINGKASAN TIKET SIMULASI</span>
+                                <div class="ticket-rows">
+                                    <div class="t-row">
+                                        <span data-i18n="sim.tService">Layanan</span>
+                                        <strong id="bookServiceOut"></strong>
+                                    </div>
+                                    <div class="t-row">
+                                        <span data-i18n="sim.tTime">Jam Dipilih</span>
+                                        <strong id="bookTimeOut" class="mono">13:00 WIB</strong>
+                                    </div>
+                                    <div class="t-row">
+                                        <span data-i18n="sim.tRoom">Ruang &amp; Petugas</span>
+                                        <strong data-i18n="sim.tRoomVal">Terkunci Otomatis di Sistem</strong>
+                                    </div>
+                                    <div class="t-row">
+                                        <span data-i18n="sim.tNotif">Konfirmasi</span>
+                                        <strong data-i18n="sim.tNotifVal">Otomatis Terhubung ke WhatsApp</strong>
+                                    </div>
+                                </div>
+                                <button
+                                    class="btn btn-primary btn-full"
+                                    id="simulateBookingBtn"
+                                    data-i18n="sim.bookBtn"
+                                    data-cursor="COBA"
+                                >Simulasikan Konfirmasi Booking</button>
+                                <p class="sim-feedback mono" id="bookingFeedback" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <div class="sim-explain-grid" id="bookingExplainGrid"></div>
+                    </div>
+                    <!-- PANEL 3: LEGACY MIGRATION -->
+                    <div class="sandbox-panel" id="panel-legacy">
+                        <div class="sim-intro-banner">
+                            <span class="mono sim-intro-tag" data-i18n="sim.legGuideTag">PENJELASAN MIGRASI SISTEM LAMA</span>
+                            <p data-i18n-html="sim.legGuide">
+                                Khusus untuk perusahaan yang saat ini sudah memiliki software lama berbasis Desktop (seperti
+                                <strong>Delphi, Visual Basic, atau aplikasi lokal kantor</strong>). Klik tombol
+                                <strong>"Sebelum"</strong> dan
+                                <strong>"Sesudah"</strong>
+                                di kanan atas untuk membandingkan kondisi operasional.
+                            </p>
+                        </div>
+                        <div class="panel-top">
+                            <div>
+                                <span class="mono panel-kicker" data-i18n="sim.legKicker">PERBANDINGAN ARSITEKTUR SISTEM</span>
+                                <h3 data-i18n="sim.legHeading">Transformasi Aplikasi Desktop Lama (Legacy/Delphi) ke Web Cloud</h3>
+                            </div>
+                            <div class="mode-switch" role="group" aria-label="Comparison Mode">
+                                <button
+                                    class="toggle-opt"
+                                    data-mode="before"
+                                    data-i18n="sim.modeBefore"
+                                    data-cursor="BANDING"
+                                >Sebelum (Desktop Lama)</button>
+                                <button
+                                    class="toggle-opt active"
+                                    data-mode="after"
+                                    data-i18n="sim.modeAfter"
+                                    data-cursor="BANDING"
+                                >Sesudah (Web Modern)</button>
+                            </div>
+                        </div>
+                        <div class="legacy-stage" id="legacyStage" data-mode="after">
+                            <div class="legacy-grid">
+                                <div class="legacy-box">
+                                    <div class="legacy-head mono" id="legacyBadge"></div>
+                                    <div class="legacy-nodes" id="legacyNodes"></div>
+                                </div>
+                                <div class="legacy-copy">
+                                    <h4 id="legacyHeading"></h4>
+                                    <ul id="legacyList"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sim-explain-grid" id="legacyExplainGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ================= ENGINEERING STANDARDS ================= -->
+        <section class="section" id="standar">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="std.eyebrow">[ 03 — PRINSIP KERJA ]</span>
+                        <h2 class="section-title" data-i18n-html="std.title">
+                            Tanpa janji kosong. Kami menjual
+                            <em class="serif-accent">ketepatan teknis</em>
+                            dan transparansi penuh.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n="std.sub">
+                        Sebagai studio teknologi yang bertumbuh, setiap proyek yang masuk mendapat perhatian penuh langsung dari tim engineer—bukan dilempar ke tim junior atau template seadanya.
+                    </p>
+                </div>
+                <div class="standards-list" id="standardsList"></div>
+            </div>
+        </section>
+        <!-- ================= INTERACTIVE WORKFLOW STEPPER ================= -->
+        <section class="section section-surface" id="proses">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="wf.eyebrow">[ 04 — ALUR PROYEK ]</span>
+                        <h2 class="section-title" data-i18n-html="wf.title">
+                            Proses terstruktur dari
+                            <em class="serif-accent">bedah kebutuhan</em>
+                            sampai go-live.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n="wf.sub">
+                        Klik setiap tahapan di bawah untuk melihat rincian aktivitas dan dokumen output (deliverable) yang akan Anda terima di tiap fase pengerjaan.
+                    </p>
+                </div>
+                <div class="workflow-box reveal">
+                    <div class="workflow-track" id="workflowTrack">
+                        <div class="workflow-line" id="workflowLine"></div>
+                    </div>
+                    <div class="workflow-detail" id="workflowDetail"></div>
+                </div>
+            </div>
+        </section>
+        <!-- ================= AI-POWERED PROJECT SCOPE BUILDER ================= -->
+        <section class="section" id="estimasi">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="ai.eyebrow">[ 05 — AI ARCHITECT CONFIGURATOR ]</span>
+                        <h2 class="section-title" data-i18n-html="ai.title">
+                            Rancang proyek Anda, biar
+                            <em class="serif-accent">AI kami</em>
+                            menyusun rekomendasinya.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n="ai.sub">
+                        Pilih kategori, modul, dan ceritakan singkat kondisi bisnis Anda. AI Solutions Architect kami akan menghasilkan rekomendasi tech stack, strategi arsitektur, roadmap 3 fase, dan draf konsultasi WhatsApp secara dinamis.
+                    </p>
+                </div>
+                <div class="builder-grid reveal">
+                    <!-- Left Input Controls -->
+                    <div class="builder-card">
+                        <div class="builder-block">
+                            <label class="builder-label mono" data-i18n="ai.step1">01 // KATEGORI UTAMA</label>
+                            <div class="choice-grid" id="projectTypeGroup"></div>
+                        </div>
+                        <div class="builder-block">
+                            <label class="builder-label mono" data-i18n="ai.step2">02 // MODUL PENDUKUNG (PILIH SESUAI KEBUTUHAN)</label>
+                            <div class="chip-grid" id="featureChips"></div>
+                        </div>
+                        <div class="builder-block">
+                            <label for="clientNotesInput" class="builder-label mono" data-i18n="ai.step3">03 // CERITAKAN SINGKAT BISNIS / KENDALA ANDA (DIPROSES AI)</label>
+                            <textarea
+                                id="clientNotesInput"
+                                rows="3"
+                                class="text-input text-area"
+                                placeholder="Contoh: Bisnis layanan 2 cabang di Jakarta Utara dengan 20+ ruangan, saat ini masih pakai software desktop lama dan booking manual lewat WhatsApp."
+                            ></textarea>
+                        </div>
+                        <div class="builder-block">
+                            <label for="clientNameInput" class="builder-label mono" data-i18n="ai.step4">04 // NAMA ANDA / PERUSAHAAN (OPSIONAL)</label>
+                            <input
+                                type="text"
+                                id="clientNameInput"
+                                class="text-input"
+                                placeholder="Contoh: Hendra — Manajemen Perusahaan"
+                            >
+                        </div>
+                        <button
+                            type="button"
+                            id="generateAiBtn"
+                            class="btn btn-primary btn-full magnetic"
+                            data-cursor="GENERATE"
+                        >
+                            <span class="ai-spark" aria-hidden="true">✦</span>
+                            <span id="generateAiBtnText" data-i18n="ai.genBtn">Generate Rekomendasi Arsitektur AI</span>
+                        </button>
+                    </div>
+                    <!-- Right AI Output Card -->
+                    <div class="builder-card output-card" id="aiOutputCard">
+                        <div class="output-top mono">
+                            <span data-i18n="ai.outHeader">HASIL ANALISIS ARSITEKTUR</span>
+                            <span class="ai-engine-badge" id="aiEngineBadge">READY // AI ENGINE</span>
+                        </div>
+                        <!-- Animated AI Thinking Overlay -->
+                        <div class="ai-loading" id="aiLoading" aria-hidden="true">
+                            <div class="ai-spinner"></div>
+                            <span class="mono" id="aiLoadingText">Menganalisis kebutuhan &amp; menyusun arsitektur...</span>
+                        </div>
+                        <div class="output-list">
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outCat">KATEGORI PROYEK</span>
+                                <strong id="outType">Company Profile &amp; Landing Page</strong>
+                            </div>
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outStack">REKOMENDASI TECH STACK</span>
+                                <strong id="outStack" class="accent-text">Next.js + Technical SEO</strong>
+                            </div>
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outWeeks">ESTIMASI DURASI</span>
+                                <strong id="outWeeks">2–3 Minggu</strong>
+                            </div>
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outSummary">ANALISIS &amp; SARAN ARSITEKTUR (AI)</span>
+                                <p id="outSummary" class="ai-summary-text"></p>
+                            </div>
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outRoadmap">ROADMAP PRIORITAS PENGERJAAN</span>
+                                <ol id="outRoadmap" class="ai-roadmap-list"></ol>
+                            </div>
+                            <div class="out-row">
+                                <span class="mono" data-i18n="ai.outMods">MODUL TERPILIH</span>
+                                <div class="out-modules" id="outModules"></div>
+                            </div>
+                        </div>
+                        <div class="brief-box">
+                            <span class="mono brief-title" data-i18n="ai.outBriefLabel">DRAF PESAN KONSULTASI WHATSAPP:</span>
+                            <p id="briefText"></p>
+                        </div>
+                        <div class="output-btns">
+                            <a
+                                href="#"
+                                id="sendWaBtn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary btn-full magnetic"
+                                data-cursor="KIRIM"
+                            >
+                                <span data-i18n="ai.waBtn">Kirim Hasil Analisis via WhatsApp</span>
+                                <span>↗</span>
+                            </a>
+                            <button
+                                type="button"
+                                id="copyBriefBtn"
+                                class="btn btn-outline btn-full"
+                                data-i18n="ai.copyBtn"
+                                data-cursor="SALIN"
+                            >Salin Draf Brief</button>
+                        </div>
+                        <p class="copy-toast mono" id="copyToast" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ================= FAQ SECTION ================= -->
+        <section class="section section-surface" id="faq">
+            <div class="container">
+                <div class="section-head split-head reveal">
+                    <div>
+                        <span class="eyebrow mono" data-i18n="faq.eyebrow">[ 06 — PERTANYAAN UMUM / FAQ ]</span>
+                        <h2 class="section-title" data-i18n-html="faq.title">
+                            Jawaban jujur atas hal yang
+                            <em class="serif-accent">paling sering</em>
+                            ditanyakan klien.
+                        </h2>
+                    </div>
+                    <p class="section-sub" data-i18n="faq.sub">
+                        Transparansi sejak awal membantu Anda mengambil keputusan dengan tenang. Pilih kategori di bawah atau klik pertanyaan untuk membaca detailnya.
+                    </p>
+                </div>
+                <div
+                    class="faq-filters reveal"
+                    id="faqFilters"
+                    role="tablist"
+                    aria-label="FAQ Categories"
+                ></div>
+                <div class="faq-list reveal" id="faqList"></div>
+            </div>
+        </section>
+        <!-- ================= COMPANY IDENTITY & CONTACT ================= -->
+        <section class="section" id="kontak">
+            <div class="container">
+                <div class="contact-grid reveal">
+                    <div class="identity-box">
+                        <span class="eyebrow mono" data-i18n="cnt.eyebrow">[ 07 — IDENTITAS RESMI ]</span>
+                        <h2>PT. Arina Solusi Digital</h2>
+                        <p data-i18n="cnt.about">
+                            Perusahaan pengembangan teknologi web dan perdagangan digital yang berfokus pada ketepatan arsitektur sistem, kemudahan penggunaan bagi tim operasional, serta kualitas visual yang meyakinkan di setiap perangkat.
+                        </p>
+                        <div class="identity-rows">
+                            <div class="id-row">
+                                <span class="mono" data-i18n="cnt.entityLabel">ENTITAS HUKUM</span>
+                                <strong data-i18n="cnt.entityVal">Perseroan Terbatas (PT Perorangan)</strong>
+                            </div>
+                            <div class="id-row">
+                                <span class="mono" data-i18n="cnt.fieldLabel">BIDANG USAHA</span>
+                                <strong data-i18n="cnt.fieldVal">Pengembangan Software, Web Engineering &amp; Perdagangan Umum</strong>
+                            </div>
+                            <div class="id-row">
+                                <span class="mono" data-i18n="cnt.addrLabel">ALAMAT OPERASIONAL</span>
+                                <strong data-bind="addressFull">Grand Nusa Indah Blok A4 No. 20, Cileungsi, Kab. Bogor, Jawa Barat</strong>
+                            </div>
+                            <div class="id-row">
+                                <span class="mono" data-i18n="cnt.areaLabel">AREA LAYANAN</span>
+                                <strong data-i18n="cnt.areaVal">Jabodetabek (Meeting Langsung) &amp; Seluruh Indonesia (Remote)</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-box">
+                        <span class="eyebrow mono" data-i18n="cnt.contactEyebrow">[ KONTAK — EDIT DATA DUMMY DI SCRIPT.JS ]</span>
+                        <h3 data-i18n="cnt.contactTitle">Mari jadwalkan presentasi &amp; bedah kebutuhan sistem Anda.</h3>
+                        <p data-i18n="cnt.contactDesc">Kami terbuka untuk sesi konsultasi awal tanpa biaya maupun kunjungan presentasi proposal langsung ke kantor Anda.</p>
+                        <div class="contact-list">
+                            <a
+                                href="#"
+                                class="contact-row"
+                                data-bind-href="waLink"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-cursor="CHAT"
+                            >
+                                <span class="c-tag mono">WA</span>
+                                <div>
+                                    <span class="mono c-sub" data-i18n="cnt.waLabel">WHATSAPP BISNIS</span>
+                                    <strong data-bind="phoneDisplay">+62 812-3456-7890 (Dummy)</strong>
+                                </div>
+                                <span class="c-arrow">↗</span>
+                            </a>
+                            <a
+                                href="#"
+                                class="contact-row"
+                                data-bind-href="emailLink"
+                                data-cursor="EMAIL"
+                            >
+                                <span class="c-tag mono">EM</span>
+                                <div>
+                                    <span class="mono c-sub" data-i18n="cnt.emLabel">EMAIL PERUSAHAAN</span>
+                                    <strong data-bind="emailDisplay">hello@arinasolusidigital.co.id</strong>
+                                </div>
+                                <span class="c-arrow">↗</span>
+                            </a>
+                            <div class="contact-row static">
+                                <span class="c-tag mono">HR</span>
+                                <div>
+                                    <span class="mono c-sub" data-i18n="cnt.hrLabel">JAM OPERASIONAL</span>
+                                    <strong data-i18n="cnt.hrVal">Senin – Sabtu, 09.00 – 18.00 WIB</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ================= EDITORIAL FOOTER WITH INTERACTIVE KINETIC WORDMARK ================= -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-top">
+                    <div class="footer-meta mono">
+                        <span>PT. ARINA SOLUSI DIGITAL</span>
+                        <span>CUSTOM WEB &amp; SOFTWARE ENGINEERING</span>
+                    </div>
+                    <div class="footer-nav">
+                        <a href="#layanan" data-i18n="nav.services">Layanan</a>
+                        <a href="#simulasi" data-i18n="nav.sim">Simulasi</a>
+                        <a href="#standar" data-i18n="nav.standards">Standar</a>
+                        <a href="#proses" data-i18n="nav.process">Alur Kerja</a>
+                        <a href="#estimasi" data-i18n="nav.builder">Rancang Proyek</a>
+                        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+                    </div>
+                </div>
+                <div class="footer-wordmark-wrap reveal">
+                    <button
+                        type="button"
+                        class="footer-wordmark"
+                        id="footerWordmark"
+                        data-cursor="KLIK FX"
+                        aria-label="Interactive wordmark Arina Solusi Digital"
+                    >
+                        <span class="wm-sweep" aria-hidden="true"></span>
+                        <span class="wm-text" id="wmText">ARINA SOLUSI DIGITAL</span>
+                    </button>
+                    <div class="wm-status mono">
+                        <span id="wmHint" data-i18n="footer.wmHint">KLIK TULISAN DI ATAS UNTUK MEMICU ANIMASI INTERAKTIF</span>
+                        <span id="wmModeBadge">FX MODE // READY</span>
+                    </div>
+                </div>
+                <div class="footer-bottom mono">
+                    <span>&copy;
+                        <span id="yearNow"></span> PT. ARINA SOLUSI DIGITAL. ALL RIGHTS RESERVED.</span>
+                    <a
+                        href="#hero"
+                        class="back-top"
+                        data-i18n="footer.top"
+                        data-cursor="ATAS"
+                    >KEMBALI KE ATAS ↑</a>
+                </div>
+            </div>
+        </footer>
+        <!-- ================= SERVICE DETAIL MODAL ================= -->
+        <div
+            class="modal-overlay"
+            id="serviceModal"
+            aria-hidden="true"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-dialog" role="document">
+                <div class="modal-header">
+                    <span class="mono modal-eyebrow" id="modalEyebrow"></span>
+                    <button
+                        type="button"
+                        class="modal-close"
+                        id="modalCloseBtn"
+                        aria-label="Close"
+                        data-cursor="TUTUP"
+                    >✕</button>
+                </div>
+                <div class="modal-body">
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <p class="modal-lead" id="modalLead"></p>
+                    <div class="modal-meta-strip">
+                        <div class="mm-box">
+                            <span class="mono" data-i18n="modal.target">COCOK UNTUK</span>
+                            <strong id="modalTarget"></strong>
+                        </div>
+                        <div class="mm-box">
+                            <span class="mono" data-i18n="modal.duration">ESTIMASI DURASI</span>
+                            <strong id="modalDuration"></strong>
+                        </div>
+                        <div class="mm-box">
+                            <span class="mono" data-i18n="modal.stack">REKOMENDASI STACK</span>
+                            <strong id="modalStack"></strong>
+                        </div>
+                    </div>
+                    <div class="modal-two-col">
+                        <div class="modal-panel">
+                            <span class="mono mp-label" data-i18n="modal.problems">MASALAH YANG DISELESAIKAN</span>
+                            <ul id="modalProblems"></ul>
+                        </div>
+                        <div class="modal-panel">
+                            <span class="mono mp-label" data-i18n="modal.features">MODUL &amp; FITUR YANG DIDAPAT</span>
+                            <ul id="modalFeatures"></ul>
+                        </div>
+                    </div>
+                    <div class="modal-scenario">
+                        <span class="mono mp-label" data-i18n="modal.scenario">CONTOH PENERAPAN NYATA</span>
+                        <p id="modalScenario"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="modalCloseSecondary"
+                        data-i18n="modal.close"
+                    >Tutup</button>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="modalUseServiceBtn"
+                        data-cursor="PILIH"
+                    >
+                        <span data-i18n="modal.useBtn">Gunakan Layanan Ini di Konfigurator AI</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Floating WhatsApp Icon-Only Circle -->
+        <a
+            href="#"
+            class="floating-wa"
+            data-bind-href="waLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat WhatsApp PT. Arina Solusi Digital"
+            data-cursor="CHAT"
+        >
+            <svg
+                viewBox="0 0 32 32"
+                width="26"
+                height="26"
+                fill="currentColor"
+                aria-hidden="true"
+            >
+                <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.615 4.65 1.784 6.674L2.667 29.333l6.835-1.792A13.27 13.27 0 0 0 16.004 29.333c7.364 0 13.33-5.97 13.33-13.333S23.368 2.667 16.004 2.667zm0 24.417a11.05 11.05 0 0 1-5.638-1.545l-.404-.24-4.056 1.064 1.083-3.955-.264-.42a11.02 11.02 0 0 1-1.703-5.988c0-6.113 4.974-11.084 11.088-11.084 2.961 0 5.744 1.153 7.837 3.247a11.016 11.016 0 0 1 3.245 7.837c0 6.114-4.974 11.084-11.188 11.084zm6.08-8.303c-.333-.167-1.972-.973-2.277-1.084-.306-.111-.528-.167-.75.167-.222.333-.861 1.084-1.056 1.306-.194.222-.389.25-.722.083-.333-.167-1.407-.519-2.68-1.653-.991-.884-1.66-1.976-1.855-2.31-.194-.333-.021-.513.146-.679.15-.15.333-.389.5-.583.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.572l-.639-.011c-.222 0-.583.083-.889.417-.306.333-1.167 1.14-1.167 2.779s1.195 3.223 1.361 3.445c.167.222 2.351 3.59 5.696 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.972-.806 2.25-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.639-.389z"/>
+            </svg>
+        </a>
+        <script src="script.js"></script>
+    </body>
+</html>
