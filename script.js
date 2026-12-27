@@ -2427,8 +2427,8 @@ function initScopeBuilder() {
             badgeEl.textContent = isLiveAi
                 ? "✦ GEMINI AI // LIVE GENERATED"
                 : isEn
-                  ? "LOCAL PREVIEW // DEPLOY FOR LIVE AI"
-                  : "PREVIEW LOKAL // DEPLOY UNTUK AI LIVE";
+                  ? "PREVIEW LIVE AI"
+                  : "PREVIEW AI LIVE";
         }
 
         hasGenerated = true;
