@@ -54,9 +54,9 @@ const I18N = {
         "hero.p2Title": "Mobile-First Precision",
         "hero.p2Desc":
             "Nyaman dipakai dari HP owner, tablet kasir, hingga layar kantor.",
-        "hero.p3Title": "Full Source Ownership",
+        "hero.p3Title": "Dukungan & Dokumentasi",
         "hero.p3Desc":
-            "Serah terima penuh kode, dokumentasi, dan akses server.",
+            "Dilengkapi pelatihan tim, panduan sistem, dan garansi teknis.",
         "hero.schFoot1": "STATUS: SIAP DIKUSTOMISASI",
 
         "srv.eyebrow": "[ 01 — KAPABILITAS ]",
@@ -102,10 +102,9 @@ const I18N = {
         "sim.bookBtn": "Simulasikan Konfirmasi Booking",
         "sim.legGuideTag": "PENJELASAN MIGRASI SISTEM LAMA",
         "sim.legGuide":
-            'Khusus untuk perusahaan yang saat ini sudah memiliki software lama berbasis Desktop (seperti <strong>Delphi, Visual Basic, atau aplikasi lokal kantor</strong>). Klik tombol <strong>"Sebelum"</strong> dan <strong>"Sesudah"</strong> untuk membandingkan kondisi operasional.',
+            'Khusus untuk perusahaan yang saat ini masih memakai <strong>aplikasi desktop lokal kantor</strong>. Klik tombol <strong>"Sebelum"</strong> dan <strong>"Sesudah"</strong> untuk membandingkan kondisi operasional.',
         "sim.legKicker": "PERBANDINGAN ARSITEKTUR SISTEM",
-        "sim.legHeading":
-            "Transformasi Aplikasi Desktop Lama (Legacy/Delphi) ke Web Cloud",
+        "sim.legHeading": "Transformasi Aplikasi Desktop ke Web Cloud",
         "sim.modeBefore": "Sebelum (Desktop Lama)",
         "sim.modeAfter": "Sesudah (Web Modern)",
 
@@ -208,9 +207,9 @@ const I18N = {
         "hero.p2Title": "Mobile-First Precision",
         "hero.p2Desc":
             "Smooth across owners' smartphones, front-desk tablets, and office monitors.",
-        "hero.p3Title": "Full Source Ownership",
+        "hero.p3Title": "Support & Documentation",
         "hero.p3Desc":
-            "Complete handover of source code, documentation, and server access.",
+            "Complete with staff onboarding, system guides, and technical warranty.",
         "hero.schFoot1": "STATUS: READY TO CUSTOMIZE",
 
         "srv.eyebrow": "[ 01 — CAPABILITIES ]",
@@ -256,9 +255,9 @@ const I18N = {
         "sim.bookBtn": "Simulate Booking Confirmation",
         "sim.legGuideTag": "LEGACY SYSTEM MODERNIZATION",
         "sim.legGuide":
-            'Built for companies currently relying on older Desktop software (such as <strong>Delphi, Visual Basic, or local office apps</strong>). Toggle <strong>"Before"</strong> and <strong>"After"</strong> to compare day-to-day operational impact.',
+            'Built for companies currently relying on <strong>local office desktop software</strong>. Toggle <strong>"Before"</strong> and <strong>"After"</strong> to compare day-to-day operational impact.',
         "sim.legKicker": "SYSTEM ARCHITECTURE COMPARISON",
-        "sim.legHeading": "Legacy Desktop (Delphi) to Cloud Web Transformation",
+        "sim.legHeading": "Desktop to Cloud Web Transformation",
         "sim.modeBefore": "Before (Legacy Desktop)",
         "sim.modeAfter": "After (Modern Cloud Web)",
 
@@ -418,8 +417,8 @@ const SERVICES_DATA = [
         builderKey: "legacy",
         num: { id: "02 / MODERNISASI", en: "02 / MODERNIZATION" },
         title: {
-            id: "Migrasi Sistem Legacy (Desktop / Delphi) ke Web",
-            en: "Legacy Desktop (Delphi) to Cloud Web Migration",
+            id: "Migrasi Aplikasi Desktop ke Web",
+            en: "Desktop to Cloud Web Migration",
         },
         short: {
             id: "Ubah aplikasi desktop lama yang terikat di satu komputer kantor menjadi aplikasi web cloud modern secara modular tanpa menghentikan operasional.",
@@ -430,14 +429,14 @@ const SERVICES_DATA = [
             en: ["Zero Data Loss", "Modular Cutover", "24/7 Cloud Access"],
         },
         target: {
-            id: "Bisnis dengan Software Lokal (Delphi / VB / Excel)",
-            en: "Businesses on Local Desktop Software (Delphi / VB)",
+            id: "Bisnis dengan Aplikasi Desktop Lokal",
+            en: "Businesses on Local Desktop Software",
         },
         duration: { id: "4–8 Minggu (Bertahap)", en: "4–8 Weeks (Phased)" },
         stack: "Next.js + Laravel API + DB Migration",
         lead: {
-            id: "Transformasi aplikasi desktop lama menjadi aplikasi web cloud modern yang dapat diakses aman dari browser HP maupun laptop lintas cabang.",
-            en: "Modernize legacy office desktop applications into fast, secure cloud web apps accessible from any browser across all branches.",
+            id: "Transformasi aplikasi desktop lokal kantor menjadi aplikasi web cloud modern yang dapat diakses aman dari browser HP maupun laptop lintas cabang.",
+            en: "Modernize local office desktop applications into fast, secure cloud web apps accessible from any browser across all branches.",
         },
         problems: {
             id: [
@@ -468,8 +467,8 @@ const SERVICES_DATA = [
             ],
         },
         scenario: {
-            id: "Contoh nyata: Operasional bisnis yang sebelumnya bergantung pada aplikasi Delphi di meja kasir dimigrasi bertahap ke Web App sementara sistem lama tetap berjalan aman selama transisi.",
-            en: "Example: Operations running on an older Delphi desktop app are migrated module-by-module to Next.js + Laravel while the legacy system stays online during staff onboarding.",
+            id: "Contoh nyata: Operasional bisnis yang sebelumnya bergantung pada aplikasi desktop di meja kasir dimigrasi bertahap ke Web App sementara sistem lama tetap berjalan aman selama transisi.",
+            en: "Example: Operations running on local desktop software at the front desk are migrated module-by-module to a modern Web App while the existing system stays online during transition.",
         },
     },
     {
@@ -720,16 +719,11 @@ const STANDARDS_DATA = {
         },
         {
             num: "02",
-            title: "Kepemilikan Penuh Source Code",
-            desc: "Setelah serah terima proyek, seluruh kode sumber, struktur database, domain, dan akses server sepenuhnya menjadi aset milik perusahaan Anda tanpa ketergantungan vendor.",
-        },
-        {
-            num: "03",
             title: "Keamanan Data & Kerahasiaan (NDA)",
             desc: "Data operasional bisnis Anda dilindungi komitmen kerahasiaan, proteksi autentikasi modern, enkripsi HTTPS, serta jadwal backup database otomatis.",
         },
         {
-            num: "04",
+            num: "03",
             title: "Pengembangan Modular & Terukur",
             desc: "Anda bisa mulai dari modul paling mendesak dulu—misalnya Company Profile atau Master Data—lalu ekspansi ke transaksi dan multi-cabang tanpa bongkar ulang sistem.",
         },
@@ -742,16 +736,11 @@ const STANDARDS_DATA = {
         },
         {
             num: "02",
-            title: "100% Source Code Ownership",
-            desc: "Upon handover, the entire codebase, database schema, domain, and cloud access belong strictly to your company—zero vendor lock-in.",
-        },
-        {
-            num: "03",
             title: "Data Security & Confidentiality (NDA)",
             desc: "Your operational records are protected by strict confidentiality, modern authentication, HTTPS encryption, and scheduled database snapshots.",
         },
         {
-            num: "04",
+            num: "03",
             title: "Modular & Scalable Growth",
             desc: "Start with your highest-priority module—like a Corporate Site or Master Data—then expand into full transactions and multi-branch control without rebuilding.",
         },
@@ -812,7 +801,7 @@ const WORKFLOW_DATA = {
             items: [
                 "Deployment Server & Domain",
                 "Sesi Pelatihan Admin/Staf",
-                "Serah Terima Source Code & Garansi",
+                "Dokumentasi Sistem & Garansi Teknis",
             ],
         },
     ],
@@ -869,7 +858,7 @@ const WORKFLOW_DATA = {
             items: [
                 "Cloud Server & Domain Setup",
                 "Admin & Staff Onboarding",
-                "Full Source Handover & Warranty",
+                "System Documentation & Technical Warranty",
             ],
         },
     ],
@@ -882,7 +871,7 @@ const FAQ_DATA = {
             { cat: "layanan", label: "Layanan & Biaya" },
             { cat: "teknis", label: "Proses & Teknis" },
             { cat: "migrasi", label: "Migrasi Sistem" },
-            { cat: "garansi", label: "Kepemilikan & Garansi" },
+            { cat: "garansi", label: "Dukungan & Garansi" },
         ],
         items: [
             {
@@ -897,7 +886,7 @@ const FAQ_DATA = {
             },
             {
                 cat: "migrasi",
-                q: "Perusahaan kami masih memakai software desktop lama (misal Delphi / Excel). Bisa dimigrasi tanpa menghentikan operasional?",
+                q: "Perusahaan kami masih memakai software desktop lama. Bisa dimigrasi tanpa menghentikan operasional?",
                 a: "Ya, itu salah satu fokus kami. Migrasi dilakukan secara <strong>modular dan paralel</strong>: memetakan database lama, memindahkan Master Data, membangun modul Transaksi, lalu mengujinya bersama staf Anda sementara sistem lama tetap berjalan sampai tim 100% siap berpindah.",
             },
             {
@@ -917,11 +906,6 @@ const FAQ_DATA = {
             },
             {
                 cat: "garansi",
-                q: "Setelah selesai, apakah source code dan domain menjadi milik kami sepenuhnya?",
-                a: "<strong>100% milik perusahaan Anda.</strong> Setelah serah terima, seluruh repository source code, akses domain, cloud server, dan dokumentasi diserahkan sepenuhnya tanpa biaya sewa kode tersembunyi.",
-            },
-            {
-                cat: "garansi",
                 q: "Bagaimana dengan garansi bug, pelatihan tim, dan pengembangan lanjutan?",
                 a: "Setiap proyek mencakup <strong>pelatihan admin/staf</strong> serta <strong>garansi perbaikan bug gratis</strong> pasca-peluncuran. Struktur kode modular memudahkan penambahan cabang atau fitur baru di masa depan tanpa bongkar ulang sistem.",
             },
@@ -933,7 +917,7 @@ const FAQ_DATA = {
             { cat: "layanan", label: "Services & Pricing" },
             { cat: "teknis", label: "Process & Tech" },
             { cat: "migrasi", label: "System Migration" },
-            { cat: "garansi", label: "Ownership & Warranty" },
+            { cat: "garansi", label: "Support & Warranty" },
         ],
         items: [
             {
@@ -948,7 +932,7 @@ const FAQ_DATA = {
             },
             {
                 cat: "migrasi",
-                q: "We currently run legacy desktop software (e.g., Delphi / Excel). Can we migrate without halting operations?",
+                q: "We currently run legacy desktop software. Can we migrate without halting operations?",
                 a: "Yes—this is a core specialty. We migrate <strong>modularly and in parallel</strong>: mapping your legacy schema, moving Master Data first, building Transactions, and testing with your staff while your existing software stays live until full cutover.",
             },
             {
@@ -965,11 +949,6 @@ const FAQ_DATA = {
                 cat: "teknis",
                 q: "Does a Company Profile require an expensive backend server?",
                 a: "Not necessarily. High-speed static/edge frontend architecture is faster, more secure, and far more cost-effective for corporate sites. A dedicated backend/database is only added when you need CMS editing, logins, bookings, or transactions.",
-            },
-            {
-                cat: "garansi",
-                q: "Do we own the full source code and domain after completion?",
-                a: "<strong>100% yours.</strong> Upon final handover, all source code repositories, domain control, server access, and technical documentation belong completely to your organization with zero vendor lock-in.",
             },
             {
                 cat: "garansi",
@@ -2164,9 +2143,9 @@ function initScopeBuilder() {
               },
               {
                   key: "legacy",
-                  title: "Legacy → Cloud Web",
-                  sub: "Convert Delphi/desktop apps",
-                  full: "Legacy Desktop (Delphi) to Web Migration",
+                  title: "Desktop → Cloud Web",
+                  sub: "Convert desktop apps to cloud",
+                  full: "Desktop Application to Cloud Web Migration",
               },
           ]
         : [
@@ -2190,9 +2169,9 @@ function initScopeBuilder() {
               },
               {
                   key: "legacy",
-                  title: "Migrasi Legacy → Web",
-                  sub: "Konversi Delphi/desktop ke cloud",
-                  full: "Migrasi Sistem Legacy (Desktop) ke Web",
+                  title: "Desktop → Web",
+                  sub: "Konversi aplikasi desktop ke cloud",
+                  full: "Migrasi Aplikasi Desktop ke Web Cloud",
               },
           ];
 
@@ -2364,12 +2343,12 @@ function initScopeBuilder() {
                     ? [
                           "Phase 1: UI/UX wireframing, architecture spec & core setup",
                           "Phase 2: Modular frontend/backend build & key integrations",
-                          "Phase 3: Cross-device QA, speed optimization & full source handover",
+                          "Phase 3: Cross-device QA, speed optimization, documentation & production launch",
                       ]
                     : [
                           "Fase 1: Perancangan UI/UX, arsitektur sistem & fondasi inti",
                           "Fase 2: Pengembangan modular & integrasi fitur pilihan Anda",
-                          "Fase 3: QA multi-perangkat, optimasi kecepatan & serah terima penuh",
+                          "Fase 3: QA multi-perangkat, optimasi kecepatan, dokumentasi & peluncuran penuh",
                       ];
 
         const sender = clientName
