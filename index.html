@@ -177,7 +177,8 @@
                             <span class="mask-text">Kami merancang</span>
                         </span>
                         <span class="mask-line">
-                            <span class="mask-text">website &amp;
+                            <span class="mask-text">
+                                website &amp;
                                 <em class="serif-accent">sistem web</em>
                             </span>
                         </span>
@@ -554,8 +555,10 @@
                             <span class="mono sim-intro-tag" data-i18n="sim.legGuideTag">PENJELASAN MIGRASI SISTEM LAMA</span>
                             <p data-i18n-html="sim.legGuide">
                                 Khusus untuk perusahaan yang saat ini sudah memiliki software lama berbasis Desktop (seperti
-                                <strong>Delphi, Visual Basic, atau aplikasi lokal kantor</strong>). Klik tombol
-                                <strong>"Sebelum"</strong> dan
+                                <strong>Delphi, Visual Basic, atau aplikasi lokal kantor</strong>
+                                ). Klik tombol
+                                <strong>"Sebelum"</strong>
+                                dan
                                 <strong>"Sesudah"</strong>
                                 di kanan atas untuk membandingkan kondisi operasional.
                             </p>
@@ -699,64 +702,87 @@
                     <div class="builder-card output-card" id="aiOutputCard">
                         <div class="output-top mono">
                             <span data-i18n="ai.outHeader">HASIL ANALISIS ARSITEKTUR</span>
-                            <span class="ai-engine-badge" id="aiEngineBadge">READY // AI ENGINE</span>
+                            <span class="ai-engine-badge" id="aiEngineBadge">MENUNGGU INPUT // AI SIAP</span>
                         </div>
                         <!-- Animated AI Thinking Overlay -->
                         <div class="ai-loading" id="aiLoading" aria-hidden="true">
                             <div class="ai-spinner"></div>
                             <span class="mono" id="aiLoadingText">Menganalisis kebutuhan &amp; menyusun arsitektur...</span>
                         </div>
-                        <div class="output-list">
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outCat">KATEGORI PROYEK</span>
-                                <strong id="outType">Company Profile &amp; Landing Page</strong>
+                        <!-- EMPTY / WAITING STATE (Tampil sebelum tombol Generate diklik) -->
+                        <div class="ai-empty-state" id="aiEmptyState">
+                            <div class="ai-empty-orb" aria-hidden="true">
+                                <span class="orb-ring"></span>
+                                <span class="orb-core">✦</span>
                             </div>
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outStack">REKOMENDASI TECH STACK</span>
-                                <strong id="outStack" class="accent-text">Next.js + Technical SEO</strong>
-                            </div>
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outWeeks">ESTIMASI DURASI</span>
-                                <strong id="outWeeks">2–3 Minggu</strong>
-                            </div>
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outSummary">ANALISIS &amp; SARAN ARSITEKTUR (AI)</span>
-                                <p id="outSummary" class="ai-summary-text"></p>
-                            </div>
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outRoadmap">ROADMAP PRIORITAS PENGERJAAN</span>
-                                <ol id="outRoadmap" class="ai-roadmap-list"></ol>
-                            </div>
-                            <div class="out-row">
-                                <span class="mono" data-i18n="ai.outMods">MODUL TERPILIH</span>
-                                <div class="out-modules" id="outModules"></div>
+                            <h3 id="aiEmptyTitle">Siap Merancang Arsitektur Anda</h3>
+                            <p id="aiEmptyDesc">
+                                Lengkapi pilihan kategori, modul, dan cerita singkat bisnis Anda di sebelah kiri, lalu klik
+                                <strong>Generate Rekomendasi Arsitektur AI</strong>
+                                untuk menampilkan rekomendasi tech stack, estimasi, strategi, dan roadmap khusus dari AI.
+                            </p>
+                            <div class="ai-ready-box">
+                                <span class="mono ai-ready-head" id="aiReadyHead">RINGKASAN INPUT SIAP DIPROSES:</span>
+                                <ul class="ai-ready-list mono" id="aiReadyList"></ul>
                             </div>
                         </div>
-                        <div class="brief-box">
-                            <span class="mono brief-title" data-i18n="ai.outBriefLabel">DRAF PESAN KONSULTASI WHATSAPP:</span>
-                            <p id="briefText"></p>
+                        <!-- GENERATED AI RESULT (Baru muncul SETELAH tombol Generate diklik) -->
+                        <div class="ai-result-body hidden" id="aiResultBody">
+                            <div class="ai-stale-notice hidden mono" id="aiStaleNotice">
+                                ! Input berubah — klik tombol Generate lagi untuk memperbarui hasil analisis AI.
+                            </div>
+                            <div class="output-list">
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outCat">KATEGORI PROYEK</span>
+                                    <strong id="outType"></strong>
+                                </div>
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outStack">REKOMENDASI TECH STACK</span>
+                                    <strong id="outStack" class="accent-text"></strong>
+                                </div>
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outWeeks">ESTIMASI DURASI</span>
+                                    <strong id="outWeeks"></strong>
+                                </div>
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outSummary">ANALISIS &amp; SARAN ARSITEKTUR (AI)</span>
+                                    <p id="outSummary" class="ai-summary-text"></p>
+                                </div>
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outRoadmap">ROADMAP PRIORITAS PENGERJAAN</span>
+                                    <ol id="outRoadmap" class="ai-roadmap-list"></ol>
+                                </div>
+                                <div class="out-row">
+                                    <span class="mono" data-i18n="ai.outMods">MODUL TERPILIH</span>
+                                    <div class="out-modules" id="outModules"></div>
+                                </div>
+                            </div>
+                            <div class="brief-box">
+                                <span class="mono brief-title" data-i18n="ai.outBriefLabel">DRAF PESAN KONSULTASI WHATSAPP:</span>
+                                <p id="briefText"></p>
+                            </div>
+                            <div class="output-btns">
+                                <a
+                                    href="#"
+                                    id="sendWaBtn"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-primary btn-full magnetic"
+                                    data-cursor="KIRIM"
+                                >
+                                    <span data-i18n="ai.waBtn">Kirim Hasil Analisis via WhatsApp</span>
+                                    <span>↗</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    id="copyBriefBtn"
+                                    class="btn btn-outline btn-full"
+                                    data-i18n="ai.copyBtn"
+                                    data-cursor="SALIN"
+                                >Salin Draf Brief</button>
+                            </div>
+                            <p class="copy-toast mono" id="copyToast" aria-live="polite"></p>
                         </div>
-                        <div class="output-btns">
-                            <a
-                                href="#"
-                                id="sendWaBtn"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-primary btn-full magnetic"
-                                data-cursor="KIRIM"
-                            >
-                                <span data-i18n="ai.waBtn">Kirim Hasil Analisis via WhatsApp</span>
-                                <span>↗</span>
-                            </a>
-                            <button
-                                type="button"
-                                id="copyBriefBtn"
-                                class="btn btn-outline btn-full"
-                                data-i18n="ai.copyBtn"
-                                data-cursor="SALIN"
-                            >Salin Draf Brief</button>
-                        </div>
-                        <p class="copy-toast mono" id="copyToast" aria-live="polite"></p>
                     </div>
                 </div>
             </div>
@@ -894,7 +920,8 @@
                     </div>
                 </div>
                 <div class="footer-bottom mono">
-                    <span>&copy;
+                    <span>
+                        &copy;
                         <span id="yearNow"></span> PT. ARINA SOLUSI DIGITAL. ALL RIGHTS RESERVED.</span>
                     <a
                         href="#hero"
